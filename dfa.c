@@ -190,7 +190,7 @@ static int do_auth(struct connection_t* conn, int mask)
     }
 
     user     = (conn->buffer + 0x24 - 0x04);
-    user_end = memchr(user, 0, conn->size - 0x24 + 0x04);
+    user_end = (const uint8_t*)memchr(user, 0, conn->size - 0x24 + 0x04);
     if (user_end == NULL) {
         return out_of_order(conn, mask);
     }
@@ -222,7 +222,7 @@ static int do_auth(struct connection_t* conn, int mask)
     }
 
     if (caps & CLIENT_CONNECT_WITH_DB) {
-        const uint8_t* schema_end = memchr(pos, 0, (size_t)(conn->buffer + conn->size - pos));
+        const uint8_t* schema_end = (const uint8_t*)memchr(pos, 0, (size_t)(conn->buffer + conn->size - pos));
         if (schema_end == NULL) {
             return out_of_order(conn, mask);
         }
@@ -231,7 +231,7 @@ static int do_auth(struct connection_t* conn, int mask)
     }
 
     if (extcaps & CLIENT_PLUGIN_AUTH) {
-        const uint8_t* plugin_end = memchr(pos, 0, (size_t)(conn->buffer + conn->size - pos));
+        const uint8_t* plugin_end = (const uint8_t*)memchr(pos, 0, (size_t)(conn->buffer + conn->size - pos));
         if (plugin_end == NULL) {
             return out_of_order(conn, mask);
         }
@@ -322,7 +322,7 @@ static int handle_read(struct connection_t* conn, int mask, int(*callback)(struc
                 return out_of_order(conn, mask);
             }
 
-            conn->buffer = malloc(conn->size);
+            conn->buffer = (unsigned char*)malloc(conn->size);
             if (conn->buffer == NULL) {
                 return 0;
             }

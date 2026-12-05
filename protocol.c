@@ -41,7 +41,7 @@ uint8_t* create_server_greeting(uint32_t thread_id, const char* server_ver)
     size_t offset    = 2 /* payload_size */ + sizeof(part1) + ver_len;
     size_t pkt_size  = 2 /* payload_size */ + sizeof(part1) + ver_len + 4 /* thread_id */ + 8 /* salt */ + sizeof(part2);
     uint16_t pl_size = (uint16_t)(pkt_size - 4);
-    uint8_t* result  = calloc(1, pkt_size);
+    uint8_t* result  = (uint8_t*)calloc(1, pkt_size);
     if (result == NULL) {
         return NULL;
     }
@@ -76,7 +76,7 @@ uint8_t* create_ooo_error(uint8_t seq)
         'o',  'r',  'd',  'e',  'r'
     };
 
-    uint8_t* result = calloc(1, sizeof(tpl));
+    uint8_t* result = (uint8_t*)calloc(1, sizeof(tpl));
     if (result == NULL) {
         return NULL;
     }
@@ -103,7 +103,7 @@ uint8_t* create_auth_switch_request(uint8_t seq)
         0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00
     };
 
-    uint8_t* result = calloc(1, sizeof(tpl));
+    uint8_t* result = (uint8_t*)calloc(1, sizeof(tpl));
     if (result == NULL) {
         return NULL;
     }
@@ -144,7 +144,7 @@ uint8_t* create_auth_failed(uint8_t seq, const uint8_t* user, const char* server
         return NULL;
     }
 
-    result = calloc(1, sizeof(tpl) + (size_t)n);
+    result = (uint8_t*)calloc(1, sizeof(tpl) + (size_t)n);
     if (result == NULL) {
         return NULL;
     }
