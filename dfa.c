@@ -222,7 +222,7 @@ static int do_auth(struct connection_t* conn, int mask)
     }
 
     if (caps & CLIENT_CONNECT_WITH_DB) {
-        uint8_t* schema_end = memchr(pos, 0, (size_t)(conn->buffer + conn->size - pos));
+        const uint8_t* schema_end = memchr(pos, 0, (size_t)(conn->buffer + conn->size - pos));
         if (schema_end == NULL) {
             return out_of_order(conn, mask);
         }
