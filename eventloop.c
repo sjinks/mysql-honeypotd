@@ -30,7 +30,7 @@ int main_loop(struct globals_t* g)
     ev_signal_start(g->loop, &sigint_watcher);
     ev_signal_start(g->loop, &sigquit_watcher);
 
-    accept_watchers = calloc(g->nsockets, sizeof(ev_io));
+    accept_watchers = (ev_io*)calloc(g->nsockets, sizeof(ev_io));
     if (accept_watchers == NULL) {
         perror("calloc");
         return EXIT_FAILURE;

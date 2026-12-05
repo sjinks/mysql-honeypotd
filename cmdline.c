@@ -133,7 +133,7 @@ static void set_defaults(struct globals_t* g)
     if (!g->nsockets) {
         g->nalloc   = 1;
         g->nsockets = 1;
-        g->bind_addresses = calloc(g->nalloc, sizeof(char*));
+        g->bind_addresses = (char**)calloc(g->nalloc, sizeof(char*));
         check_alloc(g->bind_addresses, "calloc");
         g->bind_addresses[0] = my_strdup("0.0.0.0");
     }
@@ -168,7 +168,7 @@ static void resolve_pid_file(struct globals_t* g)
             if (cwd && cwd[0] == '/') {
                 size_t cwd_len = strlen(cwd);
                 size_t pid_len = strlen(g->pid_file);
-                newbuf         = calloc(cwd_len + pid_len + 2, 1);
+                newbuf         = (char*)calloc(cwd_len + pid_len + 2, 1);
                 check_alloc(newbuf, "calloc");
                 memcpy(newbuf, cwd, cwd_len);
                 newbuf[cwd_len] = '/';
@@ -235,7 +235,7 @@ void parse_options(int argc, char** argv, struct globals_t* g)
                 if (g->nsockets > g->nalloc) {
                     char** tmp;
                     g->nalloc += 16;
-                    tmp = realloc(g->bind_addresses, g->nalloc * sizeof(char*));
+                    tmp = (char**)realloc(g->bind_addresses, g->nalloc * sizeof(char*));
                     check_alloc(tmp, "realloc");
                     g->bind_addresses = tmp;
                 }

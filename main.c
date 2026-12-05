@@ -49,7 +49,7 @@ static void create_socket(struct globals_t* g)
         struct sockaddr_in6 sa_in6;
     } sin;
 
-    g->sockets = calloc(g->nsockets, sizeof(int));
+    g->sockets = (int*)calloc(g->nsockets, sizeof(int));
     if (!g->sockets) {
         fprintf(stderr, "ERROR: Failed to allocate memory for sockets\n");
         exit(EXIT_FAILURE);
